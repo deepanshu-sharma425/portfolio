@@ -47,12 +47,10 @@ const HeroExperience = () => {
     {/* subtle point light for atmospheric tone */}
     <pointLight position={[0, 1, 0]} intensity={10} color="#7209b7" />
     <pointLight position={[1, 2, -2]} intensity={10} color="#0d00a4" />
-
-      {/* Wrap your model inside the group to apply transforms */}
       <group
         scale={ismobile ? 0.7 : 1}
         position={[0, -3.5, 0]}
-        rotation={[0, Math.PI / 4, 0]}
+        rotation={[0, -120, 0]}
       >
         <Modell />
       </group>
