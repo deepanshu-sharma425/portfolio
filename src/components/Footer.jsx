@@ -14,7 +14,7 @@ const nee = [
   {
     name: "linkedin",
     imgPath: "/images/linkedin.png",
-    link:""
+    link:"https://www.linkedin.com/in/deepanshu-sharma-57a225281?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
   },
 ];
 
