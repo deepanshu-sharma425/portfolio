@@ -14,4 +14,4 @@ const Titleheader = ({title,sub}) => {
   )
 }
 
-export default Titleheader
+export default Titleheader;
