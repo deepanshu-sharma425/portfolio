@@ -9,7 +9,6 @@ function App() {
     <>
     <Navbar/>
     <Hero/>
-
     <ProjectShow/>
     <Featurecards/>
     <Skills/>

@@ -470,3 +470,8 @@ section {
 .card:hover::before {
   opacity: 1;
 }
+.app-showcase .project a {
+  position: relative;
+  z-index: 50;
+  display: block;
+}
