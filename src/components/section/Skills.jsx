@@ -43,7 +43,7 @@ const nene = [
 const Skills = () => {
   return (
     <div id="skills" className="flex-center section-padding">
-      <div className="w-full h-full md:px-10 px-5">
+      <div className="w-full h-full mt-3 md:px-10 px-5">
         <TitleHeader
           title="Key Skills"
           sub="🤝 What I Bring to the Table"

@@ -65,11 +65,11 @@ const Hero = () => {
               front-end and back-end technologies.
             </p> */}
 
-            <Button
+            <a className='md:w-80 md:h-12 w-60 h-14' href="#work"><Button
               text="See my work"
               className="md:w-80 md:h-12 w-60 h-14"
-              id="counter"
-            />
+          
+            /></a>
           </div>
         </header>
 

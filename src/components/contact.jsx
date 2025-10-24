@@ -40,7 +40,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="flex-center section-padding">
+    <section id="contact" className="flex-center mt-13 pt-9 section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <Titleheader
           title="Get in Touch – Let’s Connect"

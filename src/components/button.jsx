@@ -1,10 +1,10 @@
 
 const Button = ({ text, className, id }) => {
   return (
-    <a
+    <a 
       className={`${className ?? ""} cta-wrapper`} 
     >
-      <div className="cta-button group">
+      <div id={id} className="cta-button group">
         <div className="bg-circle" />
         <p className="text">{text}</p>
         <div className="arrow-wrapper">
