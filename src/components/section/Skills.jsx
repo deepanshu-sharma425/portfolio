@@ -12,19 +12,19 @@ const nene = [
   },
   {
     name: "Express JS",
-    imgPath: "/images/logos/node.png",
+    imgPath: "/images/exp.png",
   },
   {
     name: "Next JS",
-    imgPath: "/images/logos/three.png",
+    imgPath: "/images/next.png",
   },
   {
     name: "SQL",
-    imgPath: "/images/logos/git.svg",
+    imgPath: "/images/my.png",
   },
   {
     name: "Mongo DB",
-    imgPath: "/images/logos/python.svg",
+    imgPath: "/images/mongo.png",
   },
   {
     name: "Framer Motion",
@@ -32,11 +32,11 @@ const nene = [
   },
   {
     name: "Tawilwind Css",
-    imgPath: "/images/logos/three.png",
+    imgPath: "/images/tail.png",
   },
   {
     name: "Framer Motion",
-    imgPath: "/images/logos/git.svg",
+    imgPath: "/images/framer.png",
   },
 ];
 

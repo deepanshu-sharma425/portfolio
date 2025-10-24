@@ -3,8 +3,11 @@ import React from 'react'
 const ProjectShow = () => {
   return (
     <div id='work' className='app-showcase'>
+        
       <div className="w-full">
+        <h1 className='flex-center p-4 text-5xl mb-4'>Projects</h1>
         <div className="showcaselayout">
+            
           
           {/* FIRST PROJECT */}
           <div className="first-project-wrapper relative z-50">
@@ -32,21 +35,21 @@ const ProjectShow = () => {
             {/* TASK TIDE */}
             <div className="project relative z-50">
               <div className='image-wrapper bg-[#ffefdb] relative z-50'>
-                <a href="https://deepanshu-sharma425.github.io/weather_site/"><img src="/images/task tide.png" alt="Project 2" className="block w-full h-full object-contain  rounded-2xl pt-5 pb-3" /></a>
+                <a href="https://deepanshu-sharma425.github.io/weather_site/"><img src="/images/Forecast flow.png" alt="Project 2" className="block w-full h-full object-contain  rounded-2xl pt-5 pb-3" /></a>
                 
               </div>
               
-              <h3>Task manager manage tasks</h3>
+              <h2>Forecast Flow</h2>
             </div>
             
             {/* PROJECT 2 */}
             <div className="project relative z-50">
               <div className='image-wrapper bg-[#ffefdb] relative z-50'>
-                <a href="https://deepanshu-sharma425.github.io/weather_site/"><img src="/images/task tide.png" alt="Project 2" className="block w-full h-full object-contain  rounded-2xl pt-5 pb-3" /></a>
+                <a href="https://taskmirror.vercel.app/"><img src="/images/task tide.png" alt="Project 2" className="block w-full h-full object-contain  rounded-2xl pt-5 pb-3" /></a>
                 
               </div>
               
-              <h3>Task manager manage tasks</h3>
+              <h2>Task Mirror-manage tasks</h2>
             </div>
 
           </div>
