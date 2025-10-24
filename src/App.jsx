@@ -4,6 +4,7 @@ import ProjectShow from "./components/section/ProjectShow"
 import Featurecards from "./components/Featurecards"
 import Skills from "./components/section/Skills"
 import Contact from "./components/contact"
+import Footer from "./components/Footer"
 function App() {
   return (
     <>
@@ -13,6 +14,7 @@ function App() {
     <Featurecards/>
     <Skills/>
     <Contact/>
+    <Footer/>
     </>
   )
 }
