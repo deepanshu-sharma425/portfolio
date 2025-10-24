@@ -4,9 +4,8 @@ import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { useMediaQuery } from 'react-responsive';
 
-import { Modell } from './Optimized-room'; // or your Room model
-// If you have a Particles component, import it here:
-// import Particles from './Particles';
+import { Modell } from './Optimized-room'; 
+
 
 const HeroExperience = () => {
   const isTablet = useMediaQuery({ query: '(max-width: 1024px)' });
