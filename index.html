@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/images/dd.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Runs before first paint so the page never flashes the wrong theme.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved
+          : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      })();
+    </script>
     <title>Deepanshu Portfolio</title>
   </head>
   <body>

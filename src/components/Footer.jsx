@@ -1,41 +1,26 @@
-const nee = [
-  
+const socials = [
+  { name: "GitHub", link: "https://github.com/deepanshu-sharma425" },
+  { name: "X", link: "https://x.com/Deepanshus14911" },
   {
-    name: "GITHUB",
-    imgPath: "/images/11.png",
-    link:"https://github.com/deepanshu-sharma425"
-
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
-    link:"https://x.com/Deepanshus14911"
-  },
-  {
-    name: "linkedin",
-    imgPath: "/images/linkedin.png",
-    link:"https://www.linkedin.com/in/deepanshu-sharma-57a225281?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+    name: "LinkedIn",
+    link: "https://www.linkedin.com/in/deepanshu-sharma-57a225281?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
   },
 ];
 
 const Footer = () => {
   return (
     <footer className="footer">
-      <div className="footer-container">
-        <div className="flex flex-col justify-center">
-        </div>
-        <div className="socials">
-          {nee.map((p, index) => (
-            <div key={index} className="icon">
-              <a href={p.link}><img src={p.imgPath} alt="social icon" /></a>
-            </div>
+      <div className="shell footer-inner">
+        <p>© {new Date().getFullYear()} Deepanshu. All rights reserved.</p>
+        <ul>
+          {socials.map((social) => (
+            <li key={social.name}>
+              <a className="text-link" href={social.link} target="_blank" rel="noopener noreferrer">
+                {social.name}
+              </a>
+            </li>
           ))}
-        </div>
-        <div className="flex flex-col justify-center">
-          <p className="text-center md:text-end">
-            © {new Date().getFullYear()} Deepanshu. All rights reserved.
-          </p>
-        </div>
+        </ul>
       </div>
     </footer>
   );

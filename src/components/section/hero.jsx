@@ -1,84 +1,86 @@
+import { lazy, Suspense, useRef } from "react";
+import Button from "../button";
+import { gsap, useGSAP, MOTION_OK } from "../../lib/motion";
 
-import Button from '../button'
- import HeroExperience from '../heromodels/HeroExperience'
+const HeroExperience = lazy(() => import("../heromodels/HeroExperience"));
 
-// Your words and image paths
-const words = [
-  { text: "ideas", imgPath: "/images/ideas.svg" },
-  { text: "concepts", imgPath: "/images/concepts.svg" },
-  { text: "designs", imgPath: "/images/designs.svg" },
-  { text: "code", imgPath: "/images/code.svg" },
-  { text: "ideas", imgPath: "/images/ideas.svg" },
-  { text: "concepts", imgPath: "/images/concepts.svg" },
-  { text: "designs", imgPath: "/images/designs.svg" },
-  { text: "code", imgPath: "/images/code.svg" },
-];
+const words = ["ideas", "concepts", "designs", "code"];
 
 const Hero = () => {
+  const root = useRef(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        gsap
+          .timeline({ defaults: { ease: "expo.out", duration: 1.4 } })
+          .from(".hero-line > *", { yPercent: 115, stagger: 0.11, delay: 0.15 })
+          .from(".hero-copy > *", { autoAlpha: 0, y: 28, stagger: 0.12, duration: 1 }, 0.8);
+
+        // Rotating word: each one rolls up and out as the next rolls in.
+        const items = gsap.utils.toArray(".rotator-word");
+        gsap.set(items, { autoAlpha: 1, yPercent: (i) => (i ? 115 : 0) });
+        const loop = gsap.timeline({
+          repeat: -1,
+          delay: 2.2,
+          defaults: { duration: 0.9, ease: "expo.inOut" },
+        });
+        items.forEach((item, i) => {
+          const next = items[(i + 1) % items.length];
+          loop
+            .to(item, { yPercent: -115 }, i * 2.4)
+            .fromTo(next, { yPercent: 115 }, { yPercent: 0, immediateRender: false }, i * 2.4);
+        });
+        loop.to({}, { duration: 1.5 });
+
+        // Leaving the room: copy drifts up faster than the scene behind it.
+        const scrollTrigger = {
+          trigger: root.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        };
+        gsap.to(".hero-content", { yPercent: -22, autoAlpha: 0, ease: "none", scrollTrigger });
+        gsap.to(".hero-scene", { yPercent: 14, ease: "none", scrollTrigger });
+      });
+    },
+    { scope: root }
+  );
+
   return (
-    <section id="hero" className="relative overflow-hidden">
-      <div className="absolute top-0 left-0 z-10">
-        <img src="/images/bg.png" alt="background" />
+    <section id="hero" ref={root} className="hero">
+      <div className="hero-scene" aria-hidden="true">
+        <Suspense fallback={null}>
+          <HeroExperience />
+        </Suspense>
       </div>
 
-      <div className="hero-layout">
-        {/* LEFT: Hero Content */}
-        <header className="flex flex-col justify-center md:w-full w-screen  md:px-20 px-5">
-          <div className="flex flex-col gap-7">
-            <div className="hero-text">
-              <h1>
-                I build
-                <span className="slide">
-                  <span className="wrapper">
-                    {words.map((word, index) => (
-                      <span
-                        key={index}
-                        className="flex items-center md:gap-3 gap-1 pb-2"
-                      >
-                        <img
-                          src={word.imgPath}
-                          alt="icon"
-                          className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50"
-                        />
-                        <span>{word.text}</span>
-                      </span>
-                    ))}
+      <div className="hero-content shell">
+        <h1 className="hero-title">
+          <span className="sr-only">I build ideas, concepts, designs and code that live on the web</span>
+          <span aria-hidden="true">
+            <span className="hero-line"><span>I build</span></span>
+            <span className="hero-line">
+              <span className="rotator">
+                {words.map((word) => (
+                  <span key={word} className="rotator-word">
+                    {word}
                   </span>
-                </span>
-              </h1>
-              <h1>that lives</h1>
-              <h1>on web</h1>
-            </div>
-            <div className="flex flex-col">
-                <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">I’m Deepanshu, a Full Stack Developer with a strong background</p>
-                <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">in
-              designing and developing end-to-end web solutions</p>
-              <p className="text-white-50 md:text-xl relative z-10 pointer-events-none"> using modern
-              front-end and back-end technologies.</p>
+                ))}
+              </span>
+            </span>
+            <span className="hero-line"><span>that live</span></span>
+            <span className="hero-line"><span>on the web</span></span>
+          </span>
+        </h1>
 
-
-            </div>
-
-            {/* <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              I’m Deepanshu, a Full Stack Developer with a strong background in
-              designing and developing end-to-end web solutions using modern
-              front-end and back-end technologies.
-            </p> */}
-
-            <a className='md:w-80 md:h-12 w-60 h-14' href="#work"><Button
-              text="See my work"
-              className="md:w-80 md:h-12 w-60 h-14"
-          
-            /></a>
-          </div>
-        </header>
-
-        {/* RIGHT: 3D Model */}
-        <figure>
-          <div className="hero-3d-layout">
-            <HeroExperience />
-          </div>
-        </figure>
+        <div className="hero-copy">
+          <p>
+            I’m Deepanshu, a full stack developer. I design and develop end-to-end web
+            solutions using modern front-end and back-end technologies.
+          </p>
+          <Button text="See my work" href="#work" />
+        </div>
       </div>
     </section>
   );

@@ -1,85 +1,65 @@
-import React from "react";
-import TitleHeader from "../Titleheader";
+import { useRef } from "react";
+import Titleheader from "../Titleheader";
+import { gsap, useGSAP, MOTION_OK } from "../../lib/motion";
 
-const nene = [
-  {
-    name: "React",
-    imgPath: "/images/logos/react.png",
-  },
-  {
-    name: "Python",
-    imgPath: "/images/logos/python.svg",
-  },
-  {
-    name: "Express JS",
-    imgPath: "/images/exp.png",
-  },
-  {
-    name: "Next JS",
-    imgPath: "/images/next.png",
-  },
-  {
-    name: "SQL",
-    imgPath: "/images/my.png",
-  },
-  {
-    name: "Mongo DB",
-    imgPath: "/images/mongo.png",
-  },
-  {
-    name: "Framer Motion",
-    imgPath: "/images/logos/node.png",
-  },
-  {
-    name: "Tawilwind Css",
-    imgPath: "/images/tail.png",
-  },
-  {
-    name: "Framer Motion",
-    imgPath: "/images/framer.png",
-  },
+const skills = [
+  { name: "React", imgPath: "/images/logos/react.png" },
+  { name: "Next.js", imgPath: "/images/next.png" },
+  { name: "Tailwind CSS", imgPath: "/images/tail.png" },
+  { name: "Framer Motion", imgPath: "/images/framer.png" },
+  { name: "Node.js", imgPath: "/images/logos/node.png" },
+  { name: "Express", imgPath: "/images/exp.png" },
+  { name: "MongoDB", imgPath: "/images/mongo.png" },
+  { name: "MySQL", imgPath: "/images/my.png", zoom: 1.6 },
+  { name: "Python", imgPath: "/images/logos/python.svg" },
 ];
 
 const Skills = () => {
+  const root = useRef(null);
+  const grid = useRef(null);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add(MOTION_OK, () => {
+        const scrollTrigger = { trigger: grid.current, start: "top 78%" };
+        const stagger = { each: 0.07, from: "center", grid: "auto" };
+        gsap.from(".skill", { autoAlpha: 0, scale: 0.86, duration: 0.9, stagger, scrollTrigger });
+        gsap.from(".skill img", {
+          y: 50,
+          rotation: -14,
+          duration: 1.1,
+          ease: "back.out(1.5)",
+          stagger,
+          scrollTrigger,
+        });
+      });
+    },
+    { scope: root }
+  );
+
+  // Every tile gets the pointer in its own coordinates, so one glow spans the whole grid.
+  const handlePointerMove = (e) => {
+    for (const tile of grid.current.children) {
+      const box = tile.getBoundingClientRect();
+      tile.style.setProperty("--x", `${e.clientX - box.left}px`);
+      tile.style.setProperty("--y", `${e.clientY - box.top}px`);
+    }
+  };
+
   return (
-    <div id="skills" className="flex-center section-padding">
-      <div className="w-full h-full mt-3 md:px-10 px-5">
-        <TitleHeader
-          title="Key Skills"
-          sub="🤝 What I Bring to the Table"
-        />
-
-        <div className="tech-grid">
-          {nene.map((tech, index) => (
-            <div
-              key={index}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
-            >
-              {/* Background hover animation wrapper (matches original nesting) */}
-              <div className="tech-card-animated-bg" />
-
-              {/* Card content wrapper */}
-              <div className="tech-card-content">
-                {/* Icon wrapper (image instead of 3D model) */}
-                <div className="tech-icon-wrapper">
-                  <img
-                    src={tech.imgPath}
-                    alt={tech.name}
-                    className="object-contain w-full h-full"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Text wrapper */}
-                <div className="padding-x w-full">
-                  <p>{tech.name}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section id="skills" ref={root} className="section shell skills">
+      <div className="skills-head">
+        <Titleheader title="Key skills" sub="What I bring to the table, from the interface down to the database." />
       </div>
-    </div>
+      <ul ref={grid} className="skill-grid" onPointerMove={handlePointerMove}>
+        {skills.map((skill) => (
+          <li key={skill.name} className="skill">
+            <img src={skill.imgPath} alt="" loading="lazy" style={{ scale: skill.zoom }} />
+            <span>{skill.name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
 
